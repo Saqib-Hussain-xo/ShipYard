@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="345" viewBox="0 0 460 345" role="img" aria-label="Velo Watch S2">
+  <defs>
+    <radialGradient id="g-velo-watch-s2" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#fff7ed" />
+      <stop offset="100%" stop-color="#ffedd5" />
+    </radialGradient>
+  </defs>
+  <rect width="460" height="345" fill="url(#g-velo-watch-s2)" />
+  <circle cx="230" cy="158" r="92" fill="#ffffff" fill-opacity="0.72" stroke="#ea580c" stroke-opacity="0.22" stroke-width="2" />
+  <circle cx="230" cy="158" r="118" fill="none" stroke="#ea580c" stroke-opacity="0.12" stroke-width="1.5" stroke-dasharray="6 6" />
+  <text x="230" y="182" text-anchor="middle" font-size="96" font-family="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif">⌚</text>
+  <rect x="165" y="280" width="130" height="28" rx="14" fill="#ffffff" fill-opacity="0.88" stroke="#ea580c" stroke-opacity="0.25" />
+  <text x="230" y="299" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.5" fill="#ea580c" font-family="system-ui, -apple-system, sans-serif">WEARABLES</text>
+</svg>
