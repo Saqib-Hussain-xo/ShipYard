@@ -29,8 +29,7 @@ body {
   overflow-x: hidden;
   background-color: var(--bg);
   color: var(--text-primary);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    sans-serif;
+  font-family: inherit;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -145,27 +144,22 @@ button:focus-visible {
 }
 
 .card-artwork {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 156px;
-  background: radial-gradient(
-      circle at 50% 35%,
-      color-mix(in srgb, var(--card-accent) 22%, #ffffff) 0%,
-      color-mix(in srgb, var(--card-accent) 10%, #ffffff) 100%
-    );
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--card-accent) 10%, #ffffff);
   border-bottom: 1px solid
     color-mix(in srgb, var(--card-accent) 18%, var(--border));
 }
 
-.card-emoji {
-  font-size: 3.5rem;
-  line-height: 1;
-  transition: transform 200ms ease;
+.card-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 220ms ease;
 }
 
-.card:hover .card-emoji {
-  transform: scale(1.08);
+.card:hover .card-img {
+  transform: scale(1.03);
 }
 
 .card-body {
@@ -261,23 +255,19 @@ button:focus-visible {
 }
 
 .detail-artwork {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 280px;
+  overflow: hidden;
+  align-self: start;
   border-radius: var(--radius-md);
-  background: radial-gradient(
-      circle at 50% 40%,
-      color-mix(in srgb, var(--card-accent) 24%, #ffffff) 0%,
-      color-mix(in srgb, var(--card-accent) 10%, #ffffff) 100%
-    );
+  background-color: color-mix(in srgb, var(--card-accent) 10%, #ffffff);
   border: 1px solid
     color-mix(in srgb, var(--card-accent) 22%, var(--border));
 }
 
-.detail-emoji {
-  font-size: clamp(5rem, 10vw, 7rem);
-  line-height: 1;
+.detail-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
 }
 
 .detail-info {
@@ -414,12 +404,165 @@ button:focus-visible {
   background-color: #1e293b;
 }
 
+/* Reviews Section (Lazy-loaded) */
+.reviews-loading {
+  margin-top: 2rem;
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-secondary);
+  background-color: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+
+.reviews-section {
+  margin-top: 2rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.reviews-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.reviews-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.reviews-subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.reviews-score {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.reviews-score-num {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.reviews-stars {
+  color: #d97706;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+}
+
+.reviews-total {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.reviews-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.rating-row {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr 2.75rem;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.rating-label {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.rating-track {
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--surface-subtle);
+  overflow: hidden;
+}
+
+.rating-fill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: #2563eb;
+}
+
+.rating-pct {
+  text-align: right;
+  color: var(--text-secondary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.reviews-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.review-card {
+  padding: 1.1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.review-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.review-author {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.review-role,
+.review-date {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.review-stars {
+  margin: 0 0 0.5rem;
+  color: #d97706;
+  font-size: 0.9rem;
+}
+
+.review-comment {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
 @media (max-width: 768px) {
   .detail-layout {
     grid-template-columns: 1fr;
-  }
-
-  .detail-artwork {
-    min-height: 210px;
   }
 }

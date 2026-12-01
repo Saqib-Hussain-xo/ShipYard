@@ -1,7 +1,14 @@
 import type { CSSProperties } from "react";
+import type { Metadata } from "next";
+import dynamic from "next/dynamic";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, products } from "@/app/data/products";
+
+const Reviews = dynamic(() => import("./Reviews"), {
+  loading: () => <p className="reviews-loading">Loading reviews…</p>,
+});
 
 export function generateStaticParams() {
   return products.map((product) => ({
@@ -11,6 +18,26 @@ export function generateStaticParams() {
 
 interface ProductPageProps {
   params: Promise<{ id: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: ProductPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const product = getProduct(id);
+
+  if (!product) {
+    return {
+      title: "Product not found | ShipYard",
+      description:
+        "The requested product could not be found in the ShipYard catalog.",
+    };
+  }
+
+  return {
+    title: `${product.name} | ShipYard`,
+    description: product.tagline,
+  };
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
@@ -34,8 +61,16 @@ export default async function ProductPage({ params }: ProductPageProps) {
       </nav>
 
       <article className="detail-layout" style={detailStyle}>
-        <div className="detail-artwork" aria-hidden="true">
-          <span className="detail-emoji">{product.emoji}</span>
+        <div className="detail-artwork">
+          <Image
+            src={product.image}
+            alt={product.name}
+            width={460}
+            height={345}
+            className="detail-img"
+            priority
+            sizes="(max-width: 768px) 100vw, 460px"
+          />
         </div>
 
         <div className="detail-info">
@@ -60,6 +95,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </section>
         </div>
       </article>
+
+      <Reviews productId={product.id} />
     </main>
   );
 }

@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/app/data/products";
 
@@ -18,8 +19,15 @@ export default function ProductCard({ product }: ProductCardProps) {
       style={cardStyle}
       aria-label={`${product.name} — $${product.price}`}
     >
-      <div className="card-artwork" aria-hidden="true">
-        <span className="card-emoji">{product.emoji}</span>
+      <div className="card-artwork">
+        <Image
+          src={product.image}
+          alt={product.name}
+          width={460}
+          height={345}
+          className="card-img"
+          sizes="(max-width: 560px) 100vw, 230px"
+        />
       </div>
 
       <div className="card-body">

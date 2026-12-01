@@ -6,6 +6,7 @@ export interface Product {
   category: "Sneakers" | "Audio" | "Wearables" | "Gadgets";
   emoji: string;
   accent: string;
+  image: string;
   description: string;
   specs: string[];
 }
@@ -19,6 +20,7 @@ export const products: Product[] = [
     category: "Sneakers",
     emoji: "👟",
     accent: "#2563eb",
+    image: "/products/wave-runner.svg",
     description:
       "Engineered with dual-density nitrogen-infused midsole foam and a breathable monofilament mesh upper, Wave Runner delivers effortless energy return from morning warmups to evening city miles.",
     specs: [
@@ -36,6 +38,7 @@ export const products: Product[] = [
     category: "Audio",
     emoji: "🎧",
     accent: "#7c3aed",
+    image: "/products/pulse-buds.svg",
     description:
       "Custom 11mm beryllium-coated drivers pair with real-time hybrid ANC to isolate your focus anywhere. Built for deep work sessions, flights, and rain-soaked runs.",
     specs: [
@@ -53,6 +56,7 @@ export const products: Product[] = [
     category: "Sneakers",
     emoji: "🥾",
     accent: "#059669",
+    image: "/products/stride-apex.svg",
     description:
       "A forked carbon propulsion plate meets 4.5mm Vibram-grade lugs for confident traction on loose gravel, wet granite, and steep switchbacks.",
     specs: [
@@ -70,6 +74,7 @@ export const products: Product[] = [
     category: "Audio",
     emoji: "🎵",
     accent: "#db2777",
+    image: "/products/echo-studio.svg",
     description:
       "Open-back planar magnetic headphones tuned for studio-accurate imaging and fatigue-free listening. Machined aluminum yokes and memory-foam lambskin pads.",
     specs: [
@@ -87,6 +92,7 @@ export const products: Product[] = [
     category: "Wearables",
     emoji: "💍",
     accent: "#0891b2",
+    image: "/products/chronos-ring.svg",
     description:
       "Grade 5 brushed titanium houses optical heart-rate, skin temperature, and SpO2 sensors in a 2.6mm profile you forget you're wearing.",
     specs: [
@@ -104,6 +110,7 @@ export const products: Product[] = [
     category: "Wearables",
     emoji: "⌚",
     accent: "#ea580c",
+    image: "/products/velo-watch-s2.svg",
     description:
       "Built with an always-on transflective MIP display that stays razor-sharp in direct sunlight, paired with offline topographic maps and 40-hour GPS endurance.",
     specs: [
@@ -121,6 +128,7 @@ export const products: Product[] = [
     category: "Gadgets",
     emoji: "🔋",
     accent: "#d97706",
+    image: "/products/pocket-dock-pro.svg",
     description:
       "Replace three chargers and a dongle with a single palm-sized GaN workstation hub. Drives a 4K60 external display while fast-charging your laptop and phone.",
     specs: [
@@ -138,6 +146,7 @@ export const products: Product[] = [
     category: "Gadgets",
     emoji: "🔦",
     accent: "#4f46e5",
+    image: "/products/lumen-keylight.svg",
     description:
       "CNC-machined from 6061 aerospace aluminum with a high-CRI Nichia emitter that renders true colors on night trails, camp setups, or late-night hardware repairs.",
     specs: [
