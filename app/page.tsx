@@ -26,8 +26,12 @@ export default function HomePage() {
 
       <section aria-label="Product catalog" className="catalog-section">
         <div className="grid">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {products.map((product, index) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              priority={index === 0}
+            />
           ))}
         </div>
       </section>

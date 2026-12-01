@@ -6,6 +6,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, products } from "@/app/data/products";
 
+const BASE_PATH = "/ShipYard";
+
 const Reviews = dynamic(() => import("./Reviews"), {
   loading: () => <p className="reviews-loading">Loading reviews…</p>,
 });
@@ -63,12 +65,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <article className="detail-layout" style={detailStyle}>
         <div className="detail-artwork">
           <Image
-            src={product.image}
+            src={`${BASE_PATH}${product.image}`}
             alt={product.name}
             width={460}
             height={345}
             className="detail-img"
             priority
+            fetchPriority="high"
             sizes="(max-width: 768px) 100vw, 460px"
           />
         </div>

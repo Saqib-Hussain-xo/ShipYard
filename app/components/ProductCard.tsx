@@ -3,11 +3,17 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/app/data/products";
 
+const BASE_PATH = "/ShipYard";
+
 interface ProductCardProps {
   product: Product;
+  priority?: boolean;
 }
 
-export default function ProductCard({ product }: ProductCardProps) {
+export default function ProductCard({
+  product,
+  priority = false,
+}: ProductCardProps) {
   const cardStyle = {
     "--card-accent": product.accent,
   } as CSSProperties;
@@ -15,17 +21,20 @@ export default function ProductCard({ product }: ProductCardProps) {
   return (
     <Link
       href={`/products/${product.id}`}
+      prefetch={false}
       className="card"
       style={cardStyle}
       aria-label={`${product.name} — $${product.price}`}
     >
       <div className="card-artwork">
         <Image
-          src={product.image}
+          src={`${BASE_PATH}${product.image}`}
           alt={product.name}
           width={460}
           height={345}
           className="card-img"
+          priority={priority}
+          fetchPriority={priority ? "high" : undefined}
           sizes="(max-width: 560px) 100vw, 230px"
         />
       </div>
